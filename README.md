@@ -109,11 +109,23 @@ python build_portable.py
 - `mcp_servers`：MCP 服务器表
 - `allow_shell` / `allow_roots`：本机工具权限控制
 
+### 📸 功能截图
+
+> 以下截图中的房间 ID、API Key、线程 ID 等敏感字段已打码。
+
+| 概览：网关状态 / 可用模型 / 健康检查 | 日志：aeon 通道与本机工具调用 |
+|---|---|
+| ![概览](docs/screenshots/01-overview.png) | ![日志](docs/screenshots/02-log.png) |
+
+| 模型下拉：通道直通模型名 | 外部客户端接入：对话与工具调用 |
+|---|---|
+| ![模型列表](docs/screenshots/03-models.png) | ![外部客户端](docs/screenshots/04-external-client.png) |
+
 ### 🔐 安全说明
 
 - 网关默认只监听 `127.0.0.1`，仅本机可访问；请勿暴露到公网。
 - `allow_roots: ["*"]` + `allow_shell: true` 表示本机工具可全盘读写、执行命令——这是"本地工具调用"能力的必要权限，请了解其含义后再开启。
-- 仓库中**不含任何真实凭证**：`gateway_config.example.json` 为占位模板，`cookies.txt` / `jwt_current.txt` 需你自己导入生成。
+- 仓库中**不含任何真实凭证**：`gateway_config.example.json` 为占位模板，`cookies.txt` / `jwt_current.txt` 需你自己导入生成；截图中的房间号、API Key、线程 ID 均已打码。
 
 ### 📁 项目结构
 
