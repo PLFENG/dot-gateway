@@ -1,0 +1,14 @@
+{
+  "name": "dot-gateway-desktop",
+  "version": "1.0.0",
+  "description": "Dot Gateway Desktop - 网页 dot 双向网关桌面端",
+  "main": "main.js",
+  "author": "WorkBuddy",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.6.2"
+  }
+}

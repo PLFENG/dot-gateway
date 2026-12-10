@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src http://127.0.0.1:* http://localhost:*">
+<title>Dot Gateway</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-gauge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l4.5-4.5"/><path d="M12 3v2M21 12h-2M5 12H3M12 21v-2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3"/><path d="M13 15h4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><rect x="5" y="8" width="11" height="11" rx="1.5"/><path d="M9 5h9a1 1 0 0 1 1 1v9"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><path d="M12 2v10"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2"/><path d="M15.5 7.5l3 3L22 7l-3-3"/><path d="M11.39 11.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="titlebar">
+    <div class="tb-left">
+      <img class="tb-logo" src="../assets/icon.png" alt="">
+      <span class="tb-title">Dot Gateway</span>
+      <span class="tb-ver" id="tbVer">v1.0</span>
+      <span class="pill stopped" id="tbStatus"><span class="dot"></span><span class="txt">检测中</span></span>
+    </div>
+    <div class="tb-drag"></div>
+    <div class="tb-controls">
+      <button class="tb-btn" id="btnMin" title="最小化"><svg class="ic"><use href="#i-min"/></svg></button>
+      <button class="tb-btn" id="btnMax" title="最大化"><svg class="ic"><use href="#i-max" id="maxUse"/></svg></button>
+      <button class="tb-btn close" id="btnClose" title="关闭到托盘"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside class="sidebar">
+      <nav class="nav">
+        <button class="nav-item active" data-page="overview"><svg class="ic"><use href="#i-gauge"/></svg><span>概览</span></button>
+        <button class="nav-item" data-page="chat"><svg class="ic"><use href="#i-chat"/></svg><span>对话</span></button>
+        <button class="nav-item" data-page="settings"><svg class="ic"><use href="#i-settings"/></svg><span>设置</span></button>
+        <button class="nav-item" data-page="logs"><svg class="ic"><use href="#i-file"/></svg><span>日志</span></button>
+      </nav>
+      <div class="side-foot">
+        <div class="room-card">
+          <div class="rc-head"><span>当前房间</span><button class="icon-btn" id="btnCopyRoom" title="复制房间 ID"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+          <div class="rc-value" id="roomId">—</div>
+        </div>
+        <div class="gw-mini">
+          <div class="gw-mini-row"><span>网关进程</span><span id="gwPid" class="mono">—</span></div>
+          <div class="gw-mini-actions">
+            <button id="btnStart" class="btn success sm">启动</button>
+            <button id="btnStop" class="btn danger sm">停止</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- 概览 -->
+      <section id="page-overview" class="page active">
+        <div class="page-head">
+          <div><h1>概览</h1><p>网页 dot 双向网关 · 本机统一入口</p></div>
+          <div class="page-actions">
+            <button class="btn ghost" id="ovRefresh"><svg class="ic"><use href="#i-refresh"/></svg>刷新</button>
+            <button class="btn primary" id="ovRestart"><svg class="ic"><use href="#i-power"/></svg>重启网关</button>
+          </div>
+        </div>
+
+        <div class="hero card">
+          <div class="hero-left">
+            <div class="hero-status">
+              <span class="status-orb stopped" id="orb"><span></span></span>
+              <div class="hs-text">
+                <div class="hs-title" id="hsTitle">网关未运行</div>
+                <div class="hs-sub" id="hsSub">点击右侧按钮启动，桌面端会自动拉起 Python 网关</div>
+              </div>
+            </div>
+            <div class="hero-meta">
+              <div class="meta">
+                <span class="meta-lbl">入口地址</span>
+                <code id="ovUrl">http://127.0.0.1:8765</code>
+                <button class="icon-btn" id="btnUrlCopy" title="复制地址"><svg class="ic"><use href="#i-copy"/></svg></button>
+              </div>
+              <div class="meta">
+                <span class="meta-lbl">API Key</span>
+                <code id="ovKey">—</code>
+                <button class="icon-btn" id="btnKeyEye" title="显示/隐藏"><svg class="ic"><use href="#i-eye"/></svg></button>
+                <button class="icon-btn" id="btnKeyCopy" title="复制 Key"><svg class="ic"><use href="#i-copy"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="hero-right">
+            <button class="btn success lg" id="ovStart"><svg class="ic"><use href="#i-zap"/></svg>启动网关</button>
+            <button class="btn danger lg" id="ovStop"><svg class="ic"><use href="#i-power"/></svg>停止网关</button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat card"><span class="stat-ic"><svg class="ic"><use href="#i-cpu"/></svg></span><div><div class="stat-num" id="stModels">2</div><div class="stat-lbl">可用模型</div></div></div>
+          <div class="stat card"><span class="stat-ic"><svg class="ic"><use href="#i-key"/></svg></span><div><div class="stat-num" id="stToken">—</div><div class="stat-lbl">Token 有效期</div></div></div>
+          <div class="stat card"><span class="stat-ic"><svg class="ic"><use href="#i-route"/></svg></span><div><div class="stat-num" id="stProxy">—</div><div class="stat-lbl">上游代理</div></div></div>
+          <div class="stat card"><span class="stat-ic"><svg class="ic"><use href="#i-clock"/></svg></span><div><div class="stat-num" id="stLast">—</div><div class="stat-lbl">最近消息</div></div></div>
+        </div>
+
+        <div class="card model-card">
+          <h3>支持模型 <span class="muted" id="modelsTs"></span></h3>
+          <div class="model-groups" id="modelList"><span class="muted">—</span></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>快捷操作</h3>
+            <div class="quick-grid">
+              <button class="quick-btn" data-goto="chat"><svg class="ic"><use href="#i-chat"/></svg><span>对话 dot</span><small>OpenAI 兼容接口</small></button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>健康检查 <span class="muted" id="healthTs"></span></h3>
+            <pre id="healthJson" class="codebox">—</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 对话 -->
+      <section id="page-chat" class="page">
+        <div class="page-head">
+          <div><h1>对话</h1><p>通过 OpenAI 兼容接口与 dot 对话，支持流式输出</p></div>
+          <div class="page-actions">
+            <select id="chatModel" class="select">
+              <option value="dot">dot</option>
+              <option value="dot-agent">dot-agent</option>
+            </select>
+            <label class="switch"><input type="checkbox" id="chatStream" checked><span class="track"></span>流式</label>
+            <button class="btn ghost" id="chatClear"><svg class="ic"><use href="#i-trash"/></svg>清空</button>
+          </div>
+        </div>
+        <div class="chat card">
+          <div class="chat-log" id="chatLog">
+            <div class="chat-empty" id="chatEmpty">
+              <div class="ce-orb"><span></span></div>
+              <h3>开始与 dot 对话</h3>
+              <p>消息经网关发送到网页 dot 房间，通常约 3 秒返回。</p>
+              <div class="ce-chips">
+                <button class="chip" data-fill="只回复四个字：模型正常">连通性测试</button>
+                <button class="chip" data-fill="请用一句话介绍你自己">介绍自己</button>
+                <button class="chip" data-fill="现在几点？">时间测试</button>
+              </div>
+            </div>
+          </div>
+          <div class="composer">
+            <textarea id="chatInput" rows="1" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+            <div class="composer-side">
+              <div class="composer-hint" id="chatHint">就绪</div>
+              <button class="btn primary" id="chatSend"><svg class="ic"><use href="#i-send"/></svg><span>发送</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 设置 -->
+      <section id="page-settings" class="page">
+        <div class="page-head">
+          <div><h1>设置</h1><p>修改网关配置，保存后重启网关生效</p></div>
+          <div class="page-actions">
+            <button class="btn ghost" id="setReload"><svg class="ic"><use href="#i-refresh"/></svg>重新载入</button>
+            <button class="btn primary" id="setSave"><svg class="ic"><use href="#i-check"/></svg>保存配置</button>
+          </div>
+        </div>
+        <div class="card cred-card">
+          <h3>订阅凭证导入 <span class="muted">粘贴网页 accessToken 或 Cookie，自动拉取账号 / 套餐 / 房间 / 模型配置</span></h3>
+          <textarea id="credInput" rows="3" placeholder="eyJhbGciOi...（ChatGPT 网页 accessToken），或 __Secure-next-auth.session-token=...; _puid=...（完整 Cookie）"></textarea>
+          <div class="cred-row">
+            <button class="btn primary" id="credImport"><svg class="ic"><use href="#i-key"/></svg>导入并同步</button>
+            <span class="muted" id="credStatus">支持 Plus / Pro / Business 等网页订阅账号</span>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card form-card">
+            <h3>连接</h3>
+            <label>上游地址<input id="cfgUpstream" placeholder="https://chatgpt.com"></label>
+            <label>房间 ID<input id="cfgRoom"></label>
+            <label>账号 ID<input id="cfgAccount"></label>
+            <label>设备 ID<input id="cfgDevice"></label>
+            <label>代理地址<input id="cfgProxy" placeholder="http://127.0.0.1:7897"></label>
+            <label>API Key<input id="cfgApiKey"></label>
+          </div>
+          <div class="card form-card">
+            <h3>行为</h3>
+            <div class="row2">
+              <label>默认等待秒<input type="number" id="cfgWait"></label>
+              <label>静默秒数<input type="number" id="cfgQuiet"></label>
+              <label>最大步数（0 = 不限）<input type="number" id="cfgSteps"></label>
+              <label>每步等待秒<input type="number" id="cfgAgentWait"></label>
+            </div>
+            <label>允许的本地目录（每行一个，填 * 表示全盘无限制）
+              <textarea id="cfgRoots" rows="5" placeholder="*"></textarea>
+            </label>
+            <div class="row2">
+              <label>读取上限 Bytes<input type="number" id="cfgMaxRead"></label>
+              <label>写入上限 Bytes<input type="number" id="cfgMaxWrite"></label>
+            </div>
+            <label>Python 路径（可选）<input id="cfgPython" placeholder="留空自动探测"></label>
+            <label>dot 实际模型名（可选，如 gpt-5.6；会出现在模型列表中）<input id="cfgBackendModel" placeholder="留空则仅显示 dot / dot-agent"></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 日志 -->
+      <section id="page-logs" class="page">
+        <div class="page-head">
+          <div><h1>日志</h1><p>gateway.log 实时输出</p></div>
+          <div class="page-actions">
+            <label class="switch"><input type="checkbox" id="logAuto" checked><span class="track"></span>自动刷新</label>
+            <button class="btn ghost" id="logRefresh"><svg class="ic"><use href="#i-refresh"/></svg>刷新</button>
+            <button class="btn ghost" id="logCopy"><svg class="ic"><use href="#i-copy"/></svg>复制</button>
+          </div>
+        </div>
+        <div class="card log-card"><pre id="logBox" class="logbox">—</pre></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>
